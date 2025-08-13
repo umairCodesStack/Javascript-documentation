@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: brown;
+        }
+    </style>
+    
+</head>
+<body>
+    <div id="container">
+
+    <button id="click" onclick="getRandomColor()">Click Me</button>
+    </div>
+    <script>
+        function changeBackgroundColor() {
+            if (document.getElementById("container").style.backgroundColor === 'blue' ) {
+                document.getElementById("container").style.backgroundColor = 'red';
+            } else {
+            document.getElementById("container").style.backgroundColor = 'blue';
+        }
+    }
+        function getRandomColor()
+        {
+            let colors=["red", "blue", "green", "yellow", "purple", "orange"];
+            let randomIndex = Math.floor(Math.random() * colors.length);
+            document.getElementById("container").style.backgroundColor = colors[randomIndex];
+        }
+    </script>
+</body>
+</html>

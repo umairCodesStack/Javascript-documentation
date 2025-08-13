@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form id="frm1" action="/submit" method="post" onsubmit="return validateForm()">
+        <h2>Contact Us</h2>
+
+        <!-- Text Input -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+
+        <!-- Email Input -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <!--Phone Number-->
+        <label for="phone">Phone:</label>
+        <input type="number" id="phone" name="phone" required><br><br>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Automatic HTML Form Validation -->
+
+    <!-- This uses HTML5 attributes like 
+    required, min, max, and pattern, so no JavaScript is needed.-->
+
+
+    <form action="/submit" method="post">
+        Name: <input type="text" name="name" required><br>
+        Age: <input type="number" name="age" min="18" max="99" required><br>
+        Email: <input type="email" name="email" required><br>
+        ZIP Code: <input type="text" name="zip" pattern="[0-9]{5}" title="Enter a 5-digit ZIP code"><br>
+        <input type="submit" value="Submit">
+    </form>
+
+
+
+
+    <script>
+        //get all contents of form with id
+        const form = document.forms['frm1'];
+
+        for (var i of form) {
+            console.log(i);
+        }
+
+        function validateForm() {
+            return validateName() && validateNumber()
+        }
+        function validateName() {
+            var name = document.forms['frm1']['name'].value;
+            if (name == '') {
+                alert('Name must be filled');
+                return false;
+            }
+            return true;
+        }
+        function validateNumber() {
+            var phone = document.forms['frm1']['phone'].value;
+            if (phone.length < 10) {
+                alert('Phone must be at least 10 digits');
+                return false;
+            }
+            return true;
+        }
+
+
+    </script>
+</body>
+
+</html>

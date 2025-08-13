@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        //JS promise is used when function is waiting for some data
+        // and it has some kind of delay so to make it aynchronous 
+        //Use promise so it does not disturb execution of other tasks
+        function login(username, password) {
+            return new Promise((resolve, reject) => {
+                console.log("🔄 Logging in... (Pending)");
+
+                setTimeout(() => {
+                    if (username === "admin" && password === "1234") {
+                        resolve("✅ Login successful!");
+                    } else {
+                        reject("❌ Invalid credentials");
+                    }
+                }, 2000); // Simulate delay
+            });
+        }
+        let syncTask1 = () => {
+            console.log("Sync Task 1");
+        }
+        let syncTask2 = () => console.log("Sync Task 2");
+
+        syncTask1();
+
+        login("admin", "122") // try wrong credentials like ("user", "pass")
+            .then(message => {
+                console.log(message); // Shows if resolved
+            })
+            .catch(error => {
+                console.error(error); // Shows if rejected
+            });
+
+        syncTask2();
+
+
+        //Another Example
+
+        function fetchData() {
+            return new Promise((resolve, reject) => {
+                // Simulate network delay
+                setTimeout(() => {
+                    const success = true;
+
+                    if (success) {
+                        resolve("✅ Data loaded successfully");
+                    } else {
+                        reject("❌ Failed to load data");
+                    }
+                }, 2000); // 2-second delay
+            });
+        }
+
+
+        fetchData()
+            .then(result => {
+                console.log(result); // ✅ Data loaded successfully
+            })
+            .catch(error => {
+                console.error(error); // ❌ Failed to load data
+            });
+
+
+
+        async function getData() {
+            try {
+                const result = await fetchData();
+                console.log(result);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        getData();
+
+    </script>
+</body>
+
+</html>

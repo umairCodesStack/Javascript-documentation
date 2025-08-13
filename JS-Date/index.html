@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //JS Date
+        let currentDate = new Date();
+        console.log(currentDate); // Current date and time
+        const d = new Date("2022-03-25");
+        console.log(d); // Fri Mar 25 2022 00:00:00 GMT+0000 (Coordinated Universal Time)
+
+        console.log("current  day",currentDate.getDate()); // Current day of the month
+        console.log(d.getFullYear()); // Current year
+        console.log(currentDate.getMonth()); // Current month (0-11)
+        console.log(currentDate.getDay()); // Current day of the week (0-6, where 0 is Sunday)
+        console.log(currentDate.getHours()-12); // Current hour
+        console.log(currentDate.getMinutes()); // Current minutes
+        console.log(d.getSeconds()); // Current seconds
+        console.log(currentDate.getMilliseconds()); // Current milliseconds
+        console.log(d.getTime()); // Current timestamp in milliseconds since 1970-01-01
+
+    </script>
+</body>
+</html>

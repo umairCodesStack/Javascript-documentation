@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Link to external JS file -->
+    <script src="site.js"></script>
+</head>
+<body>
+    <p id="demo"> Demo Paragraph</p>
+    <button onclick="changeText()"> Click Me</button>
+    <!-- JS can also be added by adding script tag in body of head -->
+    <script>
+        // Inline JavaScript code
+        function changeText()
+        {
+            if(document.getElementById("demo").innerHTML === "Text Changed!") {
+                document.getElementById("demo").innerHTML = "Demo Paragraph";
+            } else {
+            document.getElementById("demo").innerHTML = "Text Changed!";}
+        }
+        
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // JS Objects
+
+        // Object Literal Syntax
+        const person = {
+            firstName: "John",
+            lastName: "Doe",
+            age: 50,
+            eyeColor: "blue"
+        };
+
+        // Accessing Object Properties
+        console.log(person.firstName); // John
+        console.log(person["lastName"]); // Doe
+
+        // Adding a Property
+        person.height = 180;
+        console.log(person.height); // 180
+
+        //creating an empty object
+        const obj = {};
+
+        //Creating an Object with Constructor
+        const car = new Object();
+
+        //Nested Objects
+        const student = {
+            name: "Alice",
+            age: 22,
+            address: {
+                street: "123 Main St",
+                city: "New York"
+            }
+        };
+
+        console.log(student.address.city); // New York
+        console.log(student["address"]["street"]); // 123 Main St
+
+        // Object Methods
+        const person = {
+            firstName: "John",
+            lastName: "Doe",
+            id: 5566,
+            
+            getFullName: function () {
+                return this.firstName + " " + this.lastName;
+            }
+
+        };
+        console.log(person.getFullName()); // John Doe
+        
+        // Object with Constructor Function
+        function Person(firstName, lastName, age) { 
+            this.firstName = firstName;
+            this.lastName = lastName;
+            this.age = age;
+        }
+        const person1 = new Person("Alice", "Smith", 30);
+
+        //Adding Methods to Constructor Function
+        const obj2={
+            firstName: "Bob",
+            lastName: "Brown",
+            age: 25,
+            getFullName: function() {
+                return this.firstName + " " + this.lastName;
+            }
+        };
+        obj2.changeName = function(newFirstName, newLastName) {
+            this.firstName = newFirstName;
+            this.lastName = newLastName;
+        };
+        obj2.changeName("Charlie", "Green");
+        console.log(obj2.getFullName()); // Charlie Green
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="demo"></p>
+    <p id="d2"></p>
+    <script>
+        localStorage.setItem("name", "John Doe");
+        document.getElementById("demo").innerHTML = localStorage.getItem("name");
+
+
+        //The sessionStorage object is identical to the localStorage object.
+        //The difference is that the sessionStorage object stores data for one session.
+        //The data is deleted when the browser is closed.
+        sessionStorage.setItem("key","somedata");
+        document.getElementById("d2").innerHTML = sessionStorage.getItem("key");
+
+
+    </script>
+</body>
+
+</html>

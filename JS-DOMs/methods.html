@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="txt">Hello World!</p>
+    <h2 id="txt2" style="color: black;">Colored Text</h2>
+    <a href="" id="myLink">google</a>
+    <br>
+    <input type="text" id="myInput" placeholder="Before change">
+    <br>
+    <button id="myBtn">Click Me</button>
+    <div id="parent">
+        <p id="old">Old child</p>
+    </div>
+    <script>
+        //JS Methods are the actions that we can perform on HTML
+
+
+        //Methods for finding the HTML elements
+
+        document.getElementById() //find element by id
+        document.getElementsByTagName() //get elements by tag names
+        document.getElementsByClassName() //get elements by class names
+        const x = document.querySelectorAll("p.intro"); //find all paras with class intro
+
+
+        // Methods for chhanging the HTML elements
+        document.getElementById('myBtn').addEventListener('click', () => {
+            //->replace complete element 
+            document.getElementById('txt').innerHTML = "<h1>Javascrtipt Changed Content</h1>";
+
+            //-> change the style of the element
+            document.getElementById('txt2').style.color = "blue";
+
+            //->change the atribute of element
+
+            //document.getElementById("myImage").src = "newImage.jpg";
+            document.getElementById("myLink").href = "https://google.com";
+
+            //->setting attribute with property
+            document.getElementById('myInput').setAttribute("placeholder", "enter your text");
+            document.getElementById('myBtn').setAttribute("disabled", true);
+
+        });
+
+
+        //Adding and Deleting Elements
+
+
+        //-> creating new element
+        const newPara = document.createElement("p");
+        newPara.textContent = "New Element Created by JavaScript"
+        //It only creates the element in memory —
+        //you must still add it to the DOM using appendChild() or similar.
+        document.getElementById('parent').appendChild(newPara);
+        //------OR--------//
+        document.body.appendChild(newPara);
+
+
+        //->replacing child
+        const newItem = document.createElement('h1');
+        newItem.textContent = "New Child added";
+
+        const oldItem = document.getElementById('old');
+
+        document.getElementById('parent').replaceChild(newItem, oldItem);
+
+        //directly adding element
+        document.write("<h1>Hello from document.write</h1>");
+
+        //Use with caution! If you call document.write() 
+        //after the page loads, it will erase the entire page.
+
+
+        //setTimeout(() => { document.write("Oops!");}, 1000); // This will erase your page
+
+        //Other Methods
+        
+        //->document.body
+        //->document.head
+        //->document.title
+        //->document.cookie
+        //->document.readyState
+        //document.baseurl
+
+    </script>
+</body>
+
+</html>

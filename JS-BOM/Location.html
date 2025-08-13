@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <h2 id="href"></h2>
+        <h2 id="host"></h2>
+        <h2 id="path"></h2>
+        <h2 id="protocol"></h2>
+        <button id="open">Open Google</button>
+    </div>
+
+    <script>
+        // window.location examples
+        document.getElementById('href').innerHTML = "Full URL (href): " + window.location.href;
+        document.getElementById('host').innerHTML = "Domain name (hostname): " + window.location.hostname;
+        document.getElementById('path').innerHTML = "Path and file name (pathname): " + window.location.pathname;
+        document.getElementById('protocol').innerHTML = "Protocol used: " + window.location.protocol;
+
+        // Example of window.location.assign()
+
+        document.getElementById('open').addEventListener("click", () => {
+            window.location.assign("https://www.google.com");
+        })
+        // </script>
+</body>
+
+</html>

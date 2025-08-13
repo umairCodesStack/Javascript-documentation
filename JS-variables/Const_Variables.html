@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Constant Arrays
+        const arr=[1, 2, 3, 4, 5];
+        arr[0]=10; // Allowed, as we are modifying the content of the array
+        
+        arr.push(6); // Allowed, we can add elements to the array
+        
+        arr=[7, 8, 9]; // Not allowed, as we are trying to reassign the array
+
+        //Constant Objects
+        const obj = { name: "John", age: 30 };
+        obj.name = "Doe"; // Allowed, we can modify the properties of the object
+        
+        obj.age = 31; // Allowed, we can modify the properties of the object
+    </script>
+</body>
+</html>

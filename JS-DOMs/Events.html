@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body onload="checkCookies()">
+    <h2 id="wlcm"></h2>
+    <!--On click-->
+    <h2 id="txt" onclick="ChangeText()">Hello There</h2>
+
+    <!--On Input-->
+    <input type="text" id="inp" oninput="toUpperCase()">
+
+    <!--On change-->
+    <input type="text" id="fname" onchange="toUpperCase()">
+
+    <!--On Mouse over-->
+    <div id="div1" onmouseover="ChangeBackColor()" style="background-color: red; height: 50px; width: 50px;"></div>
+
+    <script>
+        //DOM Events 
+        function ChangeText() {
+            document.getElementById('txt').innerHTML = "Text Changed";
+
+        }
+        let ChangeBackColor = () => document.getElementById('div1').style.backgroundColor = "blue";
+        function setCookie(key, value, expirayDays) {
+            let date = new Date();
+            date.setTime(date.getTime() + (expirayDays * 24 * 60 * 60 * 1000));//set time in millisecconds
+            console.log(date);
+            let expires = "expires=" + date.toUTCString();
+            document.cookie = key + "=" + value + ";" + expires + ";path=/";
+
+        }
+        function getCookie(cookieName) {
+            // Get all cookies as one string
+            let allCookies = document.cookie; // e.g. "user=Umair; theme=dark"
+
+            // Split into an array by "; " to separate each cookie
+            let cookiesArray = allCookies.split("; ");
+
+            // Loop through all cookies
+            for (let i = 0; i < cookiesArray.length; i++) {
+                // Split the current cookie into key and value
+                let parts = cookiesArray[i].split("=");
+                let key = parts[0];
+                let value = parts[1];
+
+                // Check if the key matches the cookie name we want
+                if (key === cookieName) {
+                    return value; // Found the cookie, return its value
+                }
+            }
+
+            // If no matching cookie was found, return empty string
+            return "";
+        }
+
+        function checkCookies() {
+            if (navigator.cookieEnabled) {
+                console.log("Cookies Enabled");
+            }
+            else {
+                console.log("Cookies not enabled!!!!");
+            }
+            let user = getCookie("username");
+            if (user !== "") {
+                alert("Welcome back " + user);
+                document.getElementById('wlcm').innerHTML="Welcom Back"+user;
+            } else {
+                user = prompt("Enter your name:");
+                if (user && user.trim() !== "") {
+                    setCookie("username", user, 7); // store for 7 days
+                }
+            }
+        }
+        function toUpperCase()
+        {
+
+            const x=document.getElementById('inp');
+            x.value=x.value.toUpperCase();
+        }
+    </script>
+</body>
+
+</html>

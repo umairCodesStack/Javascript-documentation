@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //JS Arrays
+        let fruits = ["Apple", "Banana", "Cherry"];
+        console.log(fruits.length); // 3
+        console.log(fruits[0]); // Apple
+        
+        // Adding elements
+        fruits.push("Orange");
+        console.log(fruits); // ["Apple", "Banana", "Cherry", "Orange"]
+        
+        // Removing elements
+        fruits.pop();
+        console.log(fruits); // ["Apple", "Banana", "Cherry"]
+
+        //Arrays Methods
+        console.log(fruits.join(", ")); // Apple, Banana, Cherry
+        console.log(fruits.indexOf("Banana")); // 1
+        console.log(fruits.includes("Cherry")); // true
+
+        console.log(fruits.at(1)); // Banana
+
+        
+
+    </script>
+</body>
+</html>

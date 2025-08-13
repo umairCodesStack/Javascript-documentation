@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //JS sets
+        let letters = new Set(['a', 'b', 'c', 'd']);
+        console.log(`Set of letters: ${letters}`);
+        letters.add('e');
+        console.log(`Set after adding 'e': ${letters}`);
+        letters.delete('b');
+        console.log(`Set after deleting 'b': ${letters}`);
+
+        //JS maps
+        let studentGrades = new Map([
+            ['Alice', 85],
+            ['Bob', 90],
+            ['Charlie', 78]
+        ]);
+        studentGrades.set('David', 92);
+        console.log(studentGrades.get('Alice')); // 85
+    </script>
+</body>
+</html>

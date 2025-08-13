@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let arr = [1, 2, 3, 4, 5];
+        // forEach method
+        arr.forEach((element, index) => {
+            console.log(`Element at index ${index} is ${element}`);
+        });
+
+        //map method
+        let nums=arr.map((num)=>num*2);
+        console.log(nums); // [2, 4, 6, 8, 10]
+
+        //filter method
+        let evenNums = arr.filter(num => num % 2 === 0);
+        console.log(evenNums); // [2, 4]
+
+        //flat map
+        let arr2=[3,4,5,6,67,7];
+        let flatMapped = arr2.flatMap(num => [num, num * 2]);
+        console.log(flatMapped); // [3, 6, 4, 8,
+
+    </script>
+</body>
+</html>

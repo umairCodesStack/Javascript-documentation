@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2 id="hg"></h2>
+    <h2 id="wd"></h2>
+    <button id="btn">Close Window</button>
+    <button id="open">Continue With Google</button>
+    <br><br><br>
+    <button id="move">Move To</button>
+    <script>
+        //Methods for window
+        function updateSize() {
+            let height = window.innerHeight;
+            let width = window.innerWidth;
+            document.getElementById('hg').innerHTML = "Height of the Window: " + height;
+            document.getElementById('wd').innerHTML = "Width of the Window: " + width;
+        }
+
+        // Run once when page loads
+        updateSize();
+
+        // Run again when window is resized
+        window.addEventListener("resize", updateSize);
+
+        //Other Methods
+        //window.open() - open a new window
+        //window.close() - close the current window
+        //window.moveTo() - move the current window
+        //window.resizeTo() - resize the current window
+
+        //Open Window 
+        let googleWindow;
+        document.getElementById('open').addEventListener("click", () => {
+            //window.open(url, name, specs, replace);
+            googleWindow = window.open(
+                "https://google.com",
+                "googlePopup",
+                "width=500,height=400,left=100,top=100,resizable=yes"
+            );
+
+        });
+
+        //Close Window
+        document.getElementById('close').addEventListener("click", () => {
+            googleWindow.close();
+        });
+
+        //Move Window
+        document.getElementById('move').addEventListener("click", () => {
+            if (googleWindow && !googleWindow.closed) {
+                googleWindow.moveTo(500, 100); // Move to 200px from left, 100px from top
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>

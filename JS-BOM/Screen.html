@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h2 id="ht"></h2>
+        <h2 id="wd"></h2>
+        <h2 id="avh"></h2>
+        <h2 id="avw"></h2>
+        <h2 id="clrd"></h2>
+        <h2 id="pxd"></h2>
+    </div>
+    <script>
+        //The window.screen object contains information about the user's screen.
+        document.getElementById('ht').innerHTML="Screen Height is: "+window.screen.height;
+        document.getElementById('wd').innerHTML="Screen Width is: "+screen.width;
+        document.getElementById('avh').innerHTML="Screen Avaible Height excluding task-bar and top-bar Height is: "+screen.availHeight;
+        document.getElementById('avw').innerHTML="Screen Avaible Width excluding task-bar and top-bar Height is: "+screen.availWidth;
+        document.getElementById('clrd').innerHTML="Screen Color depth is: "+screen.colorDepth;
+        document.getElementById('pxd').innerHTML="Screen Pixel Depth is: "+screen.availHeight; 
+    </script>
+</body>
+</html>

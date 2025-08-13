@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"> Demo Paragraph</p>
+    <p id="demo2"> Demo Paragraph 2</p>
+    <!--Outputs in Javascript-->
+    <script>
+        //Console log for output in browser console
+        console.log("Hello, World!");
+        //Alert for output in a popup
+        window.alert("Hello, World!");
+        //you can also use alert directly
+        alert("Hello, World!");
+        //Output in HTML element
+        //Inner text will not parse HTML tags
+        document.getElementById("demo").innerText = "Hello, World!";
+        //Inner HTML will parse HTML tags means it will replace complete html element
+        document.getElementById("demo2").innerHTML = "<h2>Hello, World!</h2>";
+        //You can also use document.write() to write directly to the document
+        document.write(5+3);
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        "use strict"; // Enforces strict mode for better error handling and cleaner code
+        function greet()
+        {
+            console.log("Hello,", this.name);
+        }
+        const person = {
+            name: "Alice"
+        };
+        // Using call to invoke greet with person as this
+        greet.call(person); // Output: Hello, Alice
+
+        const anotherPerson = {
+            name: "Bob"
+        };
+        const sayHi=greet.bind(anotherPerson); // Output: Hello, Bob
+        sayHi();
+        
+    </script>
+</body>
+</html>

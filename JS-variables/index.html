@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Variables in JavaScript
+        let a=10; //let is block scoped
+        var b=10; //var is global scoped
+        const c=10; //const is block scoped and cannot be reassigned
+        //Block scoped means the variable is only accessible within the block it is defined in, 
+        // such as within a function or an if statement.
+        {
+            var z=5;
+            let x=0;
+            console.log(x);
+        }
+        //console.log(x); //not accessible create reference error
+        console.log(z); // accessible as it has global scope
+
+        //Same for some function 
+        function myFun()
+        {
+            var num1=5;
+            let num2=6;
+            console.log("num1 is" ,{num1});
+            console.log(`num2 is ${num2}`);
+        }
+        
+        console.log(num1); // accessible
+        //console.log(num2);
+
+    </script>
+</body>
+</html>

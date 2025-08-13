@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 id="cok"></h2>
+    <h2 id="js"></h2>
+    <h2 id="lg"></h2>
+    <h2 id="os"></h2>
+    <script>
+        //Navigator gives information about user's browser
+        
+        //Check if Cookies Enabled in browser
+        document.getElementById('cok').innerHTML="Cookies are "+navigator.cookieEnabled;
+
+        //The javaEnabled() method returns true if Java is enabled:
+        document.getElementById('js').innerHTML="is javascript  Enabled? "+navigator.javaEnabled();
+
+        //Tells Browser's language
+        document.getElementById('lg').innerHTML="Browser's language is :  "+navigator.language;
+
+        //Tells Browser's Operating System
+        document.getElementById('lg').innerHTML="Browser's OS is :  "+navigator.platform;
+
+    </script>
+</body>
+</html>
