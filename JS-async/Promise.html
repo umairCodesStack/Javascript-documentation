@@ -83,6 +83,21 @@
 
         getData();
 
+        // Example of Promise.all
+
+        const p1 = Promise.resolve("Task 1 done");
+        const p2 = new Promise(resolve => setTimeout(() => resolve("Task 2 done"), 2000));
+        const p3 = new Promise(resolve => setTimeout(() => resolve("Task 3 done"), 1000));
+
+        Promise.all([p1, p2, p3])
+            .then(results => {
+                console.log("All tasks completed:");
+                console.log(results); // ["Task 1 done", "Task 2 done", "Task 3 done"]
+            })
+            .catch(error => {
+                console.error("One of the promises failed:", error);
+            });
+
     </script>
 </body>
 
